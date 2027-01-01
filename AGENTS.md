@@ -5,7 +5,7 @@
 ## このプロジェクトで最初に確認すること
 
 - **正本**: 公開サイト、公開カタログ、検証コードはこの Git リポジトリ。Power Automate は `power-platform/` に取り込む管理対象 Solution とフロー定義を正本とし、クラウド上の試作だけを正本にしない。
-- **開発環境**: 表示名が `みのる環境` の Developer 環境だけを試作先とする。既定環境や本番相当環境へ試作しない。
+- **開発環境**: 表示名が `PowerPlatform-DevTest` の Sandbox 環境だけを試作先とする。既定環境や本番相当環境へ試作しない。
 - **検証**: Web は `npm run check`。フローは `validate_flow`、`preflight_flow`、接続参照レビュー、テスト回答による実行履歴と SharePoint 登録結果の確認を行う。
 - **承認が必要な操作**: フローの有効化・共有、Solution import、既存資産の変更・削除、SharePoint の権限変更・外部共有、Forms の公開設定変更、GitHub への commit・push、本番デプロイは minoru365 の明示承認後に行う。
 
