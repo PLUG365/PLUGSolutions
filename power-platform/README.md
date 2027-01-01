@@ -4,7 +4,7 @@
 
 - Replace `__FORM_ID__`, `__SHAREPOINT_SITE_URL__`, and `__SHAREPOINT_LIST_ID__` only in an untracked deployment copy.
 - Never persist connection names, access tokens, responder email addresses, or tenant-specific secrets in this repository.
-- New flows must be created stopped in the `みのる環境` developer environment.
+- New flows must be created stopped in the `PowerPlatform-DevTest` sandbox environment.
 - Activation, connection sharing, and promotion to another environment require human review and explicit approval.
 - The two deployed flows belong to the unmanaged `PLUGSolutions` development Solution with publisher `PLUG365` and prefix `plug`.
 - The unpacked `../solutions/PLUGSolutions` directory remains local-only because exported workflow definitions contain tenant-specific SharePoint bindings.

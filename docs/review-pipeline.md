@@ -21,7 +21,7 @@ Power Automateの責務は、承認後の非公開JSON候補生成までとす�
 
 ## SharePoint リスト
 
-サイト名は `PLUG Solutions`、リスト名は `掲載申請` とする。サイトとリストは公開せず、運営者だけが利用する。Power Automate の試作・検証環境は Developer 環境の `みのる環境` に固定する。
+サイト名は `PLUG Solutions`、リスト名は `掲載申請` とする。サイトとリストは公開せず、運営者だけが利用する。Power Automate の試作・検証環境は Sandbox 環境の `PowerPlatform-DevTest` に固定する（2027-01-01 に `みのる環境` から移行）。
 
 | 列 | 種類 | 用途 |
 | --- | --- | --- |
@@ -77,9 +77,17 @@ Power Automateの責務は、承認後の非公開JSON候補生成までとす�
 - 生成JSONは `catalog/schema.json` の検証を通過し、公開19項目だけを含み、公開禁止フィールドは0件だった。
 - 取込フローと公開JSON候補フローはいずれも `On` を維持している。
 
+### 2027-01-01 の環境移行
+
+Developer 環境の廃止に伴い、`PLUGSolutions` を `みのる環境` から `PowerPlatform-DevTest` へ移した。移行元の2フローは停止し、移行先の2フローを `On` にした。
+
+- テスト回答1件で取込フローが成功し、SharePoint の行が1件だけ増えた。確認後、テスト行は削除した。
+- 公開JSON候補フローも起動し、未承認の行ではJSON組み立てとファイル作成が `Skipped` になった。
+- 未確認：移行先で、`承認` の行から `Exports/<slug>.json` が生成されること。承認するとGitHub Actionsが取込PRを作るため試していない。次に実際の申請を承認したときに確認する。
+
 ## Solution とソース管理
 
-- 開発環境は Developer 環境の `みのる環境` に固定する。環境IDはリポジトリへ記録しない。
+- 開発環境は Sandbox 環境の `PowerPlatform-DevTest` に固定する。環境IDはリポジトリへ記録しない。
 - アンマネージドSolutionは `PLUGSolutions`、表示名は `PLUG Solutions`、versionは `1.0.0.0` とする。
 - publisherは `PLUG365`、customization prefixは `plug` とする。
 - SolutionにはCloud Flow 2件と、Microsoft Forms／SharePointのconnection reference各1件を含める。
